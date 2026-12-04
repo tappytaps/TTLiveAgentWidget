@@ -97,6 +97,7 @@ On TTLiveAgentWidget you can edit following attributes:
 - `supportEmail` - support email address
 - `supportEmailSubject` - subject for support email
 - `supportEmailFooter` - Dictionary of parameters for email footer
+- `mailUnavailableHandler` - called when no email can be sent (Mail can't send and no app opens `mailto:`); if nil, an alert with `strings.mailUnavailableTitle` / `strings.mailUnavailableMessage` (`%@` = support email) and `strings.ok` is shown
 - `apiURL` - live agent server url
 - `apiKey` - live agent api key (you should use proxy server to hide your api key)
 - `apiFolderId` - live agent folder id with knowledgebase articles
@@ -115,4 +116,4 @@ Asynchronously download articles from live agent. You can handle success or erro
 
 ##### openMailComposer(from controller: UIViewController, topicTitle: String? = **nil**)
 
-Opens widget's email composer. Topic is added to email's footer.
+Opens widget's email composer. Topic is added to email's footer. Uses `MFMailComposeViewController` when it can send mail, otherwise opens a `mailto:` url in the default mail app; when that fails too, `mailUnavailableHandler` is called (or the default alert is shown).

@@ -10,6 +10,13 @@ extension TTLiveAgentWidget {
         public let needMoreHelp: String
         public let rateApp: String
         
+        /// Title of the alert shown when no email can be sent (no Mail account and no app for `mailto:`).
+        public var mailUnavailableTitle = "Email is not configured"
+        /// Message of the alert shown when no email can be sent. `%@` is replaced with `supportEmail`.
+        public var mailUnavailableMessage = "Please set up an email account or contact us at %@."
+        /// Title of the button that closes the alert.
+        public var ok = "OK"
+        
         public init(widgetTitle: String, contactUs: String, other: String, questions: String, needMoreHelp: String, rateApp: String) {
             self.widgetTitle = widgetTitle
             self.contactUs = contactUs

@@ -26,6 +26,12 @@ public class TTLiveAgentWidget {
     public var supportEmail: String?
     public var supportEmailSubject = "iOS App - feedback/support"
     public var supportEmailFooterProvider: (() -> [String: String])?
+    
+    /// Called (on the main thread) when the email can't be sent: Mail can't send (no account or the Mail app
+    /// is not installed) and no app opens the `mailto:` url. The parameter is the controller the email
+    /// was opened from. If nil, an alert with `strings.mailUnavailableTitle` and `strings.mailUnavailableMessage`
+    /// is shown.
+    public var mailUnavailableHandler: ((UIViewController) -> Void)?
         
     /// Your app id. Used for rate app action.
     public var appId: String?
@@ -135,7 +141,7 @@ private extension TTLiveAgentWidget {
     
     func open(_ controller: UIViewController, from presentingController: UIViewController, transition: TransitionStyle) {
         guard !topics.isEmpty else {
-            openMailComposer(from: controller)
+            openMailComposer(from: presentingController)
             return
         }
         switch transition {
